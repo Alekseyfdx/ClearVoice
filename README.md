@@ -1,2 +1,11 @@
 # ClearVoice
-ClearVoice - Android voice cleaning app with Jetpack Compose and WebRTC
+
+Android приложение для очистки голоса с помощью WebRTC.
+
+## Особенности
+- Запись голоса
+- Загрузка аудио
+- Очистка с помощью NoiseSuppressor, AEC, AGC
+- Сохранение и шаринг
+
+Разработка в процессе.
