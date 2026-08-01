@@ -1,11 +1,13 @@
 package com.clearvoice.app
 
+import android.os.Looper
 import android.widget.Button
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,16 +31,23 @@ class MainActivityTest {
     }
 
     @Test
-    fun `tapping clean runs the pipeline and reduces the noise level`() {
+    fun `tapping demo clean runs the pipeline and reduces the noise level`() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
-                val cleanButton = activity.findViewById<Button>(R.id.cleanButton)
+                val demoButton = activity.findViewById<Button>(R.id.demoButton)
                 val shareButton = activity.findViewById<Button>(R.id.shareButton)
                 val status = activity.findViewById<TextView>(R.id.statusText)
 
                 assertFalse("share disabled before cleaning", shareButton.isEnabled)
 
-                cleanButton.performClick()
+                demoButton.performClick()
+
+                val deadline = System.currentTimeMillis() + 5_000
+                while (System.currentTimeMillis() < deadline) {
+                    shadowOf(Looper.getMainLooper()).idle()
+                    if (shareButton.isEnabled) break
+                    Thread.sleep(25)
+                }
 
                 assertTrue(
                     "cleaning should reduce noise: before=${activity.lastNoiseBefore} after=${activity.lastNoiseAfter}",

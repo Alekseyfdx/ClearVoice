@@ -3,17 +3,31 @@
     <string name="tagline">Voice cleaning with WebRTC (NoiseSuppressor, AEC, AGC)</string>
 
     <string name="action_record">Record voice</string>
-    <string name="action_clean">Clean sample (self test)</string>
+    <string name="action_stop">Stop recording</string>
+    <string name="action_upload">Upload audio</string>
+    <string name="action_clean">Clean audio</string>
+    <string name="action_demo">Clean sample (self test)</string>
     <string name="action_share">Share result</string>
     <string name="share_title">Share cleaned audio</string>
 
     <string name="effects_unknown">Checking device audio effects…</string>
     <string name="effects_status">Device effects — Noise suppression: %1$s, Echo cancellation: %2$s, Auto gain: %3$s</string>
 
-    <string name="status_idle">Ready. Tap \"Clean sample\" to run the cleaning pipeline.</string>
-    <string name="status_mic_ready">Microphone permission granted. Ready to record.</string>
+    <string name="status_idle">Record or upload audio, then tap Clean. Or use the self-test demo.</string>
     <string name="status_mic_denied">Microphone permission denied.</string>
-    <string name="status_cleaned">Cleaned! Noise level (RMS): before %1$.1f → after %2$.1f</string>
+    <string name="status_recording">Recording… tap Stop when finished.</string>
+    <string name="status_processing">Finishing recording…</string>
+    <string name="status_recorded">Recorded %1$s s of audio. Tap Clean to process.</string>
+    <string name="status_loaded">Loaded %1$s s of audio. Tap Clean to process.</string>
+    <string name="status_load_failed">Could not load audio: %1$s</string>
+    <string name="status_no_audio">No audio loaded. Record, upload, or run the demo first.</string>
+    <string name="status_cleaning">Cleaning audio…</string>
+    <string name="status_cleaned">%1$s cleaned! Noise level (RMS): before %2$.1f → after %3$.1f</string>
+
+    <string name="source_recorded">Recording</string>
+    <string name="source_uploaded">Uploaded file</string>
+    <string name="source_demo">Demo sample</string>
+    <string name="source_audio">Audio</string>
 
     <string name="yes">yes</string>
     <string name="no">no</string>

@@ -8,14 +8,13 @@ import java.io.File
 
 /**
  * Captures microphone audio through the VOICE_COMMUNICATION source (which routes
- * through the platform WebRTC pipeline), attaches the supported audio effects,
- * applies the software [AudioCleaner], and writes the result to a WAV file.
+ * through the platform WebRTC pipeline) and attaches the supported hardware audio
+ * effects. Returns raw PCM samples; software cleaning is applied separately.
  *
  * Requires the RECORD_AUDIO runtime permission before [record] is called.
  */
 class VoiceRecorder(
     private val sampleRate: Int = DemoSignal.SAMPLE_RATE,
-    private val cleaner: AudioCleaner = AudioCleaner(),
     private val effects: AudioEffectsController = AudioEffectsController(),
 ) {
 
@@ -29,8 +28,8 @@ class VoiceRecorder(
     }
 
     /**
-     * Records until [stop] is called (or [maxDurationMs] elapses), cleans the
-     * captured audio, and saves it to [outputFile]. Returns the cleaned samples.
+     * Records until [stop] is called (or [maxDurationMs] elapses) and saves the
+     * raw capture to [outputFile]. Returns the raw PCM samples.
      */
     @SuppressLint("MissingPermission")
     fun record(outputFile: File, maxDurationMs: Int = 30_000): ShortArray {
@@ -69,10 +68,10 @@ class VoiceRecorder(
             effects.release()
         }
 
-        val cleaned = cleaner.clean(captured.toShortArray())
+        val raw = captured.toShortArray()
         outputFile.outputStream().use { stream ->
-            WavWriter.write(stream, cleaned, sampleRate)
+            WavWriter.write(stream, raw, sampleRate)
         }
-        return cleaned
+        return raw
     }
 }
