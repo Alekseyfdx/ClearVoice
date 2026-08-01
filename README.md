@@ -3,9 +3,16 @@
 Android приложение для очистки голоса с помощью WebRTC.
 
 ## Особенности
-- Запись голоса
-- Загрузка аудио
-- Очистка с помощью NoiseSuppressor, AEC, AGC
-- Сохранение и шаринг
+- Запись голоса (с NoiseSuppressor, AEC, AGC)
+- Загрузка аудио (WAV)
+- Очистка с помощью WebRTC-эффектов и программного фильтра
+- Сохранение и шаринг результата
 
-Разработка в процессе.
+## Сборка
+
+```bash
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+```
+
+APK: `app/build/outputs/apk/debug/app-debug.apk`

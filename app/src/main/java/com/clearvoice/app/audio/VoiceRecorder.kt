@@ -19,6 +19,11 @@ class VoiceRecorder(
     private val effects: AudioEffectsController = AudioEffectsController(),
 ) {
 
+    data class RecordingResult(
+        val raw: ShortArray,
+        val cleaned: ShortArray,
+    )
+
     @Volatile
     private var recording = false
 
@@ -30,10 +35,10 @@ class VoiceRecorder(
 
     /**
      * Records until [stop] is called (or [maxDurationMs] elapses), cleans the
-     * captured audio, and saves it to [outputFile]. Returns the cleaned samples.
+     * captured audio, and saves it to [outputFile].
      */
     @SuppressLint("MissingPermission")
-    fun record(outputFile: File, maxDurationMs: Int = 30_000): ShortArray {
+    fun record(outputFile: File, maxDurationMs: Int = 30_000): RecordingResult {
         val minBuffer = AudioRecord.getMinBufferSize(
             sampleRate,
             AudioFormat.CHANNEL_IN_MONO,
@@ -69,10 +74,11 @@ class VoiceRecorder(
             effects.release()
         }
 
-        val cleaned = cleaner.clean(captured.toShortArray())
+        val raw = captured.toShortArray()
+        val cleaned = cleaner.clean(raw)
         outputFile.outputStream().use { stream ->
             WavWriter.write(stream, cleaned, sampleRate)
         }
-        return cleaned
+        return RecordingResult(raw, cleaned)
     }
 }
