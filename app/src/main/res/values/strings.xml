@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">ClearVoice</string>
+    <string name="tagline">Voice cleaning with WebRTC (NoiseSuppressor, AEC, AGC)</string>
+
+    <string name="action_record">Record voice</string>
+    <string name="action_clean">Clean sample (self test)</string>
+    <string name="action_share">Share result</string>
+    <string name="share_title">Share cleaned audio</string>
+
+    <string name="effects_unknown">Checking device audio effects…</string>
+    <string name="effects_status">Device effects — Noise suppression: %1$s, Echo cancellation: %2$s, Auto gain: %3$s</string>
+
+    <string name="status_idle">Ready. Tap \"Clean sample\" to run the cleaning pipeline.</string>
+    <string name="status_mic_ready">Microphone permission granted. Ready to record.</string>
+    <string name="status_mic_denied">Microphone permission denied.</string>
+    <string name="status_cleaned">Cleaned! Noise level (RMS): before %1$.1f → after %2$.1f</string>
+
+    <string name="yes">yes</string>
+    <string name="no">no</string>
+</resources>
