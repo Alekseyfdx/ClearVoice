@@ -1,19 +1,30 @@
 <resources>
     <string name="app_name">ClearVoice</string>
-    <string name="tagline">Voice cleaning with WebRTC (NoiseSuppressor, AEC, AGC)</string>
+    <string name="tagline">Cleaner voice with on-device WebRTC noise suppression, echo cancellation, and gain control.</string>
 
-    <string name="action_record">Record voice</string>
-    <string name="action_clean">Clean sample (self test)</string>
-    <string name="action_share">Share result</string>
+    <string name="action_record">Record</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_import">Import</string>
+    <string name="action_clean">Self test</string>
+    <string name="action_share">Share cleaned audio</string>
     <string name="share_title">Share cleaned audio</string>
 
-    <string name="effects_unknown">Checking device audio effects…</string>
-    <string name="effects_status">Device effects — Noise suppression: %1$s, Echo cancellation: %2$s, Auto gain: %3$s</string>
+    <string name="effects_status">Device effects — Noise suppression: %1$s · Echo cancellation: %2$s · Auto gain: %3$s</string>
 
-    <string name="status_idle">Ready. Tap \"Clean sample\" to run the cleaning pipeline.</string>
-    <string name="status_mic_ready">Microphone permission granted. Ready to record.</string>
+    <string name="status_idle">Ready. Record, import a WAV, or run the self test.</string>
     <string name="status_mic_denied">Microphone permission denied.</string>
+    <string name="status_recording">Recording… tap Stop when finished.</string>
+    <string name="status_processing">Processing recording…</string>
+    <string name="status_record_done">Recording cleaned and saved.</string>
+    <string name="status_record_failed">Recording failed: %1$s</string>
+    <string name="status_importing">Importing and cleaning…</string>
+    <string name="status_import_done">Imported audio cleaned and saved.</string>
+    <string name="status_import_failed">Import failed: %1$s</string>
     <string name="status_cleaned">Cleaned! Noise level (RMS): before %1$.1f → after %2$.1f</string>
+
+    <string name="noise_meter_title">Noise level</string>
+    <string name="noise_before">Before</string>
+    <string name="noise_after">After</string>
 
     <string name="yes">yes</string>
     <string name="no">no</string>

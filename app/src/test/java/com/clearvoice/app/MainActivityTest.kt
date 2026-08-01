@@ -1,14 +1,16 @@
 package com.clearvoice.app
 
-import android.widget.Button
-import android.widget.TextView
-import androidx.test.core.app.ActivityScenario
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.robolectric.annotation.Config
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
 /**
  * Drives the real [MainActivity] on the JVM via Robolectric (no emulator needed)
@@ -18,36 +20,36 @@ import org.junit.runner.RunWith
 @Config(sdk = [34])
 class MainActivityTest {
 
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
     @Test
     fun `activity launches and shows idle status`() {
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            scenario.onActivity { activity ->
-                val status = activity.findViewById<TextView>(R.id.statusText)
-                assertTrue(status.text.isNotBlank())
-            }
-        }
+        composeRule.onNodeWithTag("statusText").assertExists()
+        composeRule.onNodeWithTag("brandTitle").assertExists()
+        composeRule.onNodeWithTag("shareButton").assertIsNotEnabled()
     }
 
     @Test
     fun `tapping clean runs the pipeline and reduces the noise level`() {
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            scenario.onActivity { activity ->
-                val cleanButton = activity.findViewById<Button>(R.id.cleanButton)
-                val shareButton = activity.findViewById<Button>(R.id.shareButton)
-                val status = activity.findViewById<TextView>(R.id.statusText)
+        composeRule.onNodeWithTag("shareButton").assertIsNotEnabled()
+        composeRule.onNodeWithTag("cleanButton").performClick()
 
-                assertFalse("share disabled before cleaning", shareButton.isEnabled)
+        val activity = composeRule.activity
+        assertTrue(
+            "cleaning should reduce noise: before=${activity.lastNoiseBefore} after=${activity.lastNoiseAfter}",
+            activity.lastNoiseAfter < activity.lastNoiseBefore,
+        )
+        assertTrue("a cleaned WAV file should be produced", activity.lastCleanedFile?.exists() == true)
+        composeRule.onNodeWithTag("shareButton").assertIsEnabled()
+        composeRule.onNodeWithTag("noiseMeter").assertExists()
+    }
 
-                cleanButton.performClick()
-
-                assertTrue(
-                    "cleaning should reduce noise: before=${activity.lastNoiseBefore} after=${activity.lastNoiseAfter}",
-                    activity.lastNoiseAfter < activity.lastNoiseBefore,
-                )
-                assertTrue("a cleaned WAV file should be produced", activity.lastCleanedFile?.exists() == true)
-                assertTrue("share enabled after cleaning", shareButton.isEnabled)
-                assertTrue("status mentions the result", status.text.contains("→"))
-            }
-        }
+    @Test
+    fun `runDemoClean API reduces noise for headless checks`() {
+        val activity = composeRule.activity
+        activity.runDemoClean()
+        assertTrue(activity.lastNoiseAfter < activity.lastNoiseBefore)
+        assertTrue(activity.lastCleanedFile?.exists() == true)
     }
 }

@@ -2,16 +2,17 @@
 
 ## Project
 
-ClearVoice is a single-module Android app (Kotlin) for cleaning recorded voice
-using the platform WebRTC audio effects (NoiseSuppressor, AEC, AGC) plus a small
-software cleanup pass. The Gradle module is `:app`.
+ClearVoice is a single-module Android app (Kotlin + Jetpack Compose) for cleaning
+recorded voice using the platform WebRTC audio effects (NoiseSuppressor, AEC,
+AGC) plus a small software cleanup pass. The Gradle module is `:app`.
 
-- Core cleaning logic — `AudioCleaner`, `WavWriter`, `DemoSignal` — is pure
-  Kotlin and runs on the JVM, so it is unit-testable without a device.
+- Core cleaning logic — `AudioCleaner`, `WavWriter`, `WavReader`, `DemoSignal` —
+  is pure Kotlin and runs on the JVM, so it is unit-testable without a device.
 - `VoiceRecorder` and `AudioEffectsController` use `AudioRecord` +
   `android.media.audiofx`, which require a real device/emulator to actually
   capture audio (they compile and are covered indirectly, but do not record
   under Robolectric).
+- UI is Jetpack Compose (`ClearVoiceScreen` + Material3 theme).
 
 ## Cursor Cloud specific instructions
 
@@ -35,13 +36,13 @@ Running the app end to end:
 
 - There is **no `/dev/kvm`** in the cloud VM, so a hardware-accelerated Android
   emulator does not work here. The reliable way to exercise the app's UI + core
-  cleaning flow headlessly is the Robolectric test `MainActivityTest`, which
-  launches the real `MainActivity`, taps "Clean sample", and verifies the noise
-  RMS drops and a cleaned WAV is produced. To run on a real screen, use a
+  cleaning flow headlessly is the Robolectric `MainActivityTest`, which
+  launches the real Compose `MainActivity`, taps "Self test", and verifies the
+  noise RMS drops and a cleaned WAV is produced. To run on a real screen, use a
   physical device or a KVM-enabled machine and `./gradlew :app:installDebug`.
-- The in-app **"Clean sample (self test)"** button runs the full cleaning
-  pipeline on a deterministic noisy buffer, so the core functionality can be
-  demonstrated without microphone hardware.
+- The in-app **"Self test"** button runs the full cleaning pipeline on a
+  deterministic noisy buffer, so the core functionality can be demonstrated
+  without microphone hardware.
 
 First Gradle invocation downloads AGP/Kotlin/AndroidX artifacts; subsequent runs
 are cached in the Gradle user home.
