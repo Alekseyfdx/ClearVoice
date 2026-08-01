@@ -40,6 +40,13 @@
             android:text="@string/action_record" />
 
         <Button
+            android:id="@+id/uploadButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/action_upload" />
+
+        <Button
             android:id="@+id/cleanButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
